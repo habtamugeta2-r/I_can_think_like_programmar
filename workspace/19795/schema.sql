@@ -1,0 +1,3 @@
+-- Starter schema for challenge 19795 — failure recovery and catastrophic-loss planning.
+CREATE TABLE IF NOT EXISTS items (id SERIAL PRIMARY KEY, name TEXT, qty INT);
+INSERT INTO items (name, qty) VALUES ('a', 1), ('b', 2) ON CONFLICT DO NOTHING;

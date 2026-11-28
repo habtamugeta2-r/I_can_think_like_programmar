@@ -1,0 +1,6 @@
+// Starter code for challenge 05228 — cross-browser quirks and feature detection. Intentionally incomplete.
+function process(items) {
+  // TODO: implement correctly.
+  return items;
+}
+console.log(process([1, 2, 2, 3]));

@@ -1,0 +1,6 @@
+// Starter code for challenge 17573 — API design for external consumers. Intentionally incomplete.
+function process(items) {
+  // TODO: implement correctly.
+  return items;
+}
+console.log(process([1, 2, 2, 3]));

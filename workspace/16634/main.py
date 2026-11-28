@@ -1,0 +1,16 @@
+"""Starter code for challenge 16634 — long-lived branch and merge strategies.
+Intentionally broken/incomplete. Fix or refactor it. Do NOT look for a solution here.
+"""
+def process(items):
+    # TODO: implement long-lived branch and merge strategies correctly.
+    # BUG: naive implementation below fails on duplicates and empty input.
+    result = []
+    for x in items:
+        result.append(x)
+    return result
+
+def main():
+    print(process([1, 2, 2, 3]))
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Starter script for challenge 10265 — locale-aware sorting and collation. Intentionally broken.
+set -euo pipefail
+# TODO: implement correctly. BUG: unquoted expansion.
+for f in $*; do echo $f; done

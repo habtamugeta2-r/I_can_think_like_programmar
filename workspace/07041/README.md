@@ -1,0 +1,5 @@
+# Challenge 07041
+
+See `challenges/stage-08/batch-07001-07050.md` for the full challenge text.
+
+Work independently in this directory. Do not look for solutions.
