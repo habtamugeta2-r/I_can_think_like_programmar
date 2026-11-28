@@ -1,5 +1,13 @@
-# I_can_think_like_programmar
+# Software Engineering Gym
 
-This repository contains a 10,000-problem Software Engineering Gym collection. The independent Python problem statements are organized into 20 Markdown files, with 500 sequential problems per file; no solutions are included.
+An in-progress collection of Python-solvable software engineering challenges, organized by a single sequence of IDs. The Markdown in [`problems/`](problems/README.md) is the canonical source; the [JSONL](catalog/problems.jsonl) and [CSV](catalog/problems.csv) catalogs provide searchable metadata. There are no supplied solutions.
 
-See the [problem bank index](problems/README.md) to browse the full collection by ID range.
+## Current status and limitations
+
+The repository currently contains **10,067 problem entries, not 20,000**. IDs 10068–20000 are missing. The inherited entries 00001–10000 have not been established to meet the requested quality standard: representative inspection found generic requirements and underspecified scenarios, and some difficulty labels are not credible for their subject matter. For example, problem 00003 asks for a bug diagnosis without providing the failing implementation or an actual failing scenario. The entries should not be treated as a verified, independent curriculum until individually revised. Problems 10001–10067 are newly specified challenges, but the complete collection still needs substantial content and editorial review. No complete PDF is available.
+
+## Navigation and practice
+
+Browse the [range index](problems/README.md), or search the catalog by title, difficulty, or concepts. Each catalog entry identifies its Markdown file and heading anchor. Treat difficulty as an approximate label, particularly for inherited entries. Work independently: define examples, implement a solution in Python where appropriate, and check it against the stated requirements and acceptance criteria. Record assumptions where a prompt leaves room for judgment; avoid relying on AI to perform the reasoning.
+
+The [progression notes](PROGRESSION.md) describe the intended direction and known gaps. Run `python tools/catalog.py` to compare the catalog with the Markdown and check IDs and required fields. The command exits nonzero while the collection is incomplete. After editing Markdown, run `python tools/catalog.py --write` to regenerate both catalog files, then run the check again. These checks cannot establish problem quality, uniqueness, or freedom from spoilers.
