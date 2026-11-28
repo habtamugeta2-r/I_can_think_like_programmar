@@ -1,6 +1,6 @@
 # Software Engineering Gym problem bank
 
-This collection contains 10,000 independent programming problems, organized into 20 Markdown files of 500 problems each. Each prompt is intended to be solved in Python; the supplied files contain problem statements, not solutions.
+This incomplete collection contains 10,067 entries. The inherited 10,000 entries need substantial quality review; see the [project status](../README.md) and [progression notes](../PROGRESSION.md). Challenges are intended to be approached in Python; no solutions are supplied.
 
 ## Problem ranges
 
@@ -26,5 +26,10 @@ This collection contains 10,000 independent programming problems, organized into
 | 08501–09000 | [08501-09000.md](08501-09000.md) |
 | 09001–09500 | [09001-09500.md](09001-09500.md) |
 | 09501–10000 | [09501-10000.md](09501-10000.md) |
+| 10001–10012 | [10001-10012.md](10001-10012.md) |
+| 10013–10027 | [10013-10027.md](10013-10027.md) |
+| 10028–10042 | [10028-10042.md](10028-10042.md) |
+| 10043–10052 | [10043-10052.md](10043-10052.md) |
+| 10053–10067 | [10053-10067.md](10053-10067.md) |
 
-Each file contains sequential problem IDs matching its filename range.
+Each file contains sequential problem IDs matching its filename range. IDs 10068–20000 are not yet present.
