@@ -4,7 +4,11 @@ An in-progress collection of Python-solvable software engineering challenges, or
 
 ## Current status and limitations
 
-The repository currently contains **10,067 problem entries, not 20,000**. IDs 10068–20000 are missing. The inherited entries 00001–10000 have not been established to meet the requested quality standard: representative inspection found generic requirements and underspecified scenarios, and some difficulty labels are not credible for their subject matter. For example, problem 00003 asks for a bug diagnosis without providing the failing implementation or an actual failing scenario. The entries should not be treated as a verified, independent curriculum until individually revised. Problems 10001–10067 are newly specified challenges, but the complete collection still needs substantial content and editorial review. No complete PDF is available.
+The repository currently contains **10,067 problem entries, not 20,000**. IDs 10068–20000 are missing. The inherited entries 00001–10000 have not been established to meet the requested quality standard: representative inspection found generic requirements and underspecified scenarios, and some difficulty labels are not credible for their subject matter. For example, problem 00003 asks for a bug diagnosis without providing the failing implementation or an actual failing scenario. The entries should not be treated as a verified, independent curriculum until individually revised. Problems 10001–10067 are newly specified challenges, but the complete collection still needs substantial content and editorial review. No verified complete PDF export of the Markdown collection is available.
+
+## Uploaded document
+
+The user-provided [20,000 developer problems PDF](uploads/20_000_developer_problems-1.pdf) is included as a separate reference. Its contents and completeness have not been verified against the canonical Markdown collection; it is not a generated export of that collection.
 
 ## Navigation and practice
 
