@@ -92,12 +92,18 @@ def cap_first(text: str) -> str:
     return text[0].upper() + text[1:] if text else text
 
 
+def _clean_prose(text: str) -> str:
+    s = re.sub(r"\*\*([^*]+)\*\*", r"\1", text.strip())
+    s = re.sub(r"([A-Za-z0-9`\]\)\}])(!+)(?=\s*(?:[);,]|$))", r"\1", s)
+    return s
+
+
 def strip_dot(text: str) -> str:
-    return text.strip().rstrip(". ")
+    return _clean_prose(text).rstrip(". ")
 
 
 def clean_sentence(text: str) -> str:
-    s = text.strip()
+    s = _clean_prose(text)
     if not s:
         return s
     s = s[0].upper() + s[1:]
@@ -139,13 +145,39 @@ def pick(key: str, options: tuple[str, ...]) -> str:
     return options[h % len(options)]
 
 
+def _is_topic_label(phrase: str) -> bool:
+    s = phrase.strip()
+    if not s:
+        return True
+    words = s.split()
+    if len(words) > 4:
+        return False
+    if any(ch in s for ch in ("=", "->", "(", ")", "[", "]", "{", "}", "'", '"', "`", ":", "/", "%", "<", ">")):
+        return False
+    if any(ch.isdigit() for ch in s):
+        return False
+    assertion_verbs = {
+        "returns", "yields", "emits", "rejects", "flags", "detects", "matches",
+        "passes", "fails", "converts", "proves", "solves", "catches", "accepts",
+        "blocks", "preserves", "prevents", "recovers", "splits", "merges", "evicts",
+        "drops", "keeps", "sorts", "ranks", "computes", "produces", "identifies",
+        "reports", "shrinks", "distinguishes", "removes", "accepted", "rejected",
+        "detected", "verified", "flagged", "blocked",
+    }
+    if any(w.lower().strip(".,;") in assertion_verbs for w in words):
+        return False
+    return True
+
+
 def split_pair(text: str) -> tuple[str, str]:
     if " | " in text:
         a, b = text.split(" | ", 1)
-        return strip_dot(a), strip_dot(b)
+        b_clean = strip_dot(b)
+        return strip_dot(a), ("" if _is_topic_label(b_clean) else b_clean)
     if "; " in text:
         a, b = text.split("; ", 1)
-        return strip_dot(a), strip_dot(b)
+        b_clean = strip_dot(b)
+        return strip_dot(a), ("" if _is_topic_label(b_clean) else b_clean)
     return strip_dot(text), ""
 
 
@@ -342,6 +374,61 @@ FAMILY_PROFILES: dict[str, dict[str, str]] = {
         "compare_a": "a simple uncalibrated, greedy, or unfiltered baseline method",
         "compare_b": "the structured, constrained, or filtered domain method",
         "compare_metrics": "objective accuracy or quality metric, invariant violation count, and step or resource efficiency on deterministic fixtures",
+    },
+    "search_data_pipelines": {
+        "context_lead": "A data processing, indexing, or information-retrieval pipeline requires deterministic semantics for",
+        "env_note": "Standard-library Python operating over structured records, documents, and simulated watermarks in memory; no external cluster or search server is required.",
+        "stream_noun": "bounded watermark-driven event or document stream",
+        "stream_cap": "explicit memory/checkpoint budgets, deterministic late-record handling, and chunk-invariant output parity",
+        "refactor_smell": "couples raw ingestion, normalization, indexing/aggregation, and ranking inside one stateful pass that cannot replay checkpoints cleanly",
+        "refactor_goal": "separate schema validation, pure transformation/indexing stages, and deterministic query or checkpoint orchestration",
+        "compare_a": "a full-recompute or unindexed linear baseline",
+        "compare_b": "the incremental, checkpointed, or relevance-diversified pipeline",
+        "compare_metrics": "result quality or exactness, peak memory state, and recomputation work per incremental update",
+    },
+    "ai_agents_ml": {
+        "context_lead": "A reproducible machine-learning or tool-using AI workflow requires strict evaluation, provenance, and safety boundaries for",
+        "env_note": "Deterministic standard-library Python using explicit random seeds, stubbed model/tool responses, and pure-Python math; no external API keys or GPUs are required.",
+        "stream_noun": "budget-bounded inference, evaluation, or tool-call trace",
+        "stream_cap": "explicit token, step, and latency budgets, strict provenance separation, and fail-safe degradation on budget exhaustion",
+        "refactor_smell": "entangles feature/prompt assembly, untrusted context ingestion, model/tool invocation, and policy checks inside one opaque loop",
+        "refactor_goal": "isolate data/prompt normalization, pure scoring or policy gates, sandboxed tool dispatch, and reproducible evaluation reporting",
+        "compare_a": "an unguarded or uncalibrated heuristic baseline",
+        "compare_b": "the leakage-safe, calibrated, or policy-enforced workflow",
+        "compare_metrics": "subgroup/cost-weighted quality metrics, safety or leakage violations caught, and budget efficiency across seeded fixtures",
+    },
+    "games_scheduling_planning": {
+        "context_lead": "A deterministic planning, scheduling, or interactive simulation engine must uphold strict temporal and resource rules for",
+        "env_note": "Standard-library Python with injectable virtual clocks, explicit seeds, and deterministic tie-breaking; no graphics runtime or external solver is required.",
+        "stream_noun": "fixed-step simulation or incremental booking/plan event stream",
+        "stream_cap": "bounded lookahead or event queues, machine-speed-independent virtual ticks, and conflict-free state transitions",
+        "refactor_smell": "mixes legality validation, clock progression, state mutation, and notification/replay emission in a single mutable loop",
+        "refactor_goal": "decouple constraint/rule validation, pure state-transition logic, and replayable event/notification emission",
+        "compare_a": "a greedy first-available or unpruned baseline policy",
+        "compare_b": "the constraint-aware, fairness-guided, or lookahead policy",
+        "compare_metrics": "constraint satisfaction, objective quality or fairness gap, and state evaluations across normal and adversarial schedules",
+    },
+    "media_geometry_dsp": {
+        "context_lead": "A graphics, computational geometry, vision, or digital signal processing module requires exact numerical and spatial guarantees for",
+        "env_note": "Pure standard-library Python operating on explicit grids, sample buffers, byte chunks, or exact rational/floating-point coordinates; no external media libraries are required.",
+        "stream_noun": "chunked frame, tile, or sample-block stream",
+        "stream_cap": "bounded tile or ring-buffer memory, glitch-free block boundaries, and repeatable cross-platform output",
+        "refactor_smell": "combines header/coordinate parsing, boundary clamping, core geometric or signal math, and output encoding in one monolithic routine",
+        "refactor_goal": "separate coordinate/header validation, pure spatial or signal kernels, and deterministic output serialization",
+        "compare_a": "a nearest-neighbor, floating-point-naive, or brute-force spatial baseline",
+        "compare_b": "the exact-predicate, anti-aliased, indexed, or windowed kernel",
+        "compare_metrics": "PSNR/residual error, degeneracy robustness on collinear/boundary cases, and per-frame operation count",
+    },
+    "embedded_iot_robotics": {
+        "context_lead": "A safety-critical embedded, IoT, or control-systems simulator must enforce deterministic timing and fail-safe invariants for",
+        "env_note": "Model sensors, actuators, flash pages, buses, and monotonic ticks deterministically in standard-library Python; physical hardware is not required.",
+        "stream_noun": "monotonic-tick sensor, command, and fault-injection trace",
+        "stream_cap": "fixed ring-buffer or flash-sector budgets, zero dynamic-allocation drift, and immediate fail-safe interlock transitions",
+        "refactor_smell": "couples raw register/frame decoding, calibration math, control-loop state, and safety-interlock overrides in shared globals",
+        "refactor_goal": "isolate frame decoding, pure calibration and control laws, and independent fail-safe supervisor state machines",
+        "compare_a": "an unfiltered open-loop or static-polling baseline",
+        "compare_b": "the calibrated, filtered, power/deadline-aware closed-loop controller",
+        "compare_metrics": "safety-interlock compliance, tracking/calibration error, deadline miss count, and energy/buffer utilization under injected faults",
     },
 }
 
