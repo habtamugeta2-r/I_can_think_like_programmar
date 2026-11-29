@@ -1,6 +1,6 @@
 # Software Engineering Gym problem bank
 
-This incomplete collection contains 10,067 entries. The inherited 10,000 entries need substantial quality review; see the [project status](../README.md) and [progression notes](../PROGRESSION.md). Challenges are intended to be approached in Python; no solutions are supplied.
+This unified collection contains **20,000 entries** (`00001`–`20000`): 19,933 synthesized problems plus 67 verbatim curated problems. Challenges are intended to be approached in Python; no solutions are supplied.
 
 ## Problem ranges
 
@@ -26,10 +26,25 @@ This incomplete collection contains 10,067 entries. The inherited 10,000 entries
 | 08501–09000 | [08501-09000.md](08501-09000.md) |
 | 09001–09500 | [09001-09500.md](09001-09500.md) |
 | 09501–10000 | [09501-10000.md](09501-10000.md) |
-| 10001–10012 | [10001-10012.md](10001-10012.md) |
-| 10013–10027 | [10013-10027.md](10013-10027.md) |
-| 10028–10042 | [10028-10042.md](10028-10042.md) |
-| 10043–10052 | [10043-10052.md](10043-10052.md) |
-| 10053–10067 | [10053-10067.md](10053-10067.md) |
+| 10001–10500 | [10001-10500.md](10001-10500.md) |
+| 10501–11000 | [10501-11000.md](10501-11000.md) |
+| 11001–11500 | [11001-11500.md](11001-11500.md) |
+| 11501–12000 | [11501-12000.md](11501-12000.md) |
+| 12001–12500 | [12001-12500.md](12001-12500.md) |
+| 12501–13000 | [12501-13000.md](12501-13000.md) |
+| 13001–13500 | [13001-13500.md](13001-13500.md) |
+| 13501–14000 | [13501-14000.md](13501-14000.md) |
+| 14001–14500 | [14001-14500.md](14001-14500.md) |
+| 14501–15000 | [14501-15000.md](14501-15000.md) |
+| 15001–15500 | [15001-15500.md](15001-15500.md) |
+| 15501–16000 | [15501-16000.md](15501-16000.md) |
+| 16001–16500 | [16001-16500.md](16001-16500.md) |
+| 16501–17000 | [16501-17000.md](16501-17000.md) |
+| 17001–17500 | [17001-17500.md](17001-17500.md) |
+| 17501–18000 | [17501-18000.md](17501-18000.md) |
+| 18001–18500 | [18001-18500.md](18001-18500.md) |
+| 18501–19000 | [18501-19000.md](18501-19000.md) |
+| 19001–19500 | [19001-19500.md](19001-19500.md) |
+| 19501–20000 | [19501-20000.md](19501-20000.md) |
 
-Each file contains sequential problem IDs matching its filename range. IDs 10068–20000 are not yet present.
+Each file contains sequential problem IDs matching its filename range.
